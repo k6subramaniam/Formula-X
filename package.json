@@ -1,0 +1,14 @@
+{
+  "name": "formula-x-server",
+  "version": "1.0.0",
+  "description": "Socket.IO authoritative 2-player racing server",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "socket.io": "^4.8.1"
+  }
+}
