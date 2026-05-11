@@ -76,8 +76,11 @@ class RoomManager {
     const car = room.cars.get(playerId);
     if (!car) return null;
 
-    car.input.thrust = clamp(Number(input?.thrust ?? 0), -MAX_THRUST, MAX_THRUST);
-    car.input.steer = clamp(Number(input?.steer ?? 0), -MAX_STEER, MAX_STEER);
+    const thrustValue = Number(input?.thrust ?? 0);
+    const steerValue = Number(input?.steer ?? 0);
+
+    car.input.thrust = clamp(Number.isFinite(thrustValue) ? thrustValue : 0, -MAX_THRUST, MAX_THRUST);
+    car.input.steer = clamp(Number.isFinite(steerValue) ? steerValue : 0, -MAX_STEER, MAX_STEER);
 
     return room;
   }
